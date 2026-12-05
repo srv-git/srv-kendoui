@@ -38,6 +38,7 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
+telerik-license.txt
 
 # System files
 .DS_Store

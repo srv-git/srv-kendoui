@@ -1,0 +1,27 @@
+.appbar-container {
+  width: 100%;
+  height: 86%;
+  border-bottom: 1px solid #e5e4e4;
+  kendo-appbar{
+    box-shadow: 0 0 0;
+  }
+}
+
+.title {
+  font-size: var(--kendo-font-size-xl);
+  margin: var(--kendo-spacing-2-5);
+  color: var(--kendo-color-on-app-surface);
+}
+
+.k-appbar-section > ul {
+  font-size: var(--kendo-font-size-md);
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  color: var(--kendo-color-subtle);
+}
+
+.k-appbar-section > ul > li {
+  margin: 0 var(--kendo-spacing-2);
+}

@@ -1,0 +1,151 @@
+ <kendo-grid
+      [kendoGridBinding]="gridView"
+      kendoGridSelectBy="id"
+      [(selectedKeys)]="mySelection"
+      [selectable]="{ mode: 'multiple', drag: true }"
+      [pageSize]="10"
+      [pageable]="{ position: 'both' }"
+      [sortable]="true"
+      [groupable]="true"
+      [reorderable]="true"
+      [resizable]="true"
+      [height]="460"
+      [navigable]="['table', 'pager']"
+      [columnMenu]="{ filter: true }"
+    >
+      <ng-template kendoGridToolbarTemplate>
+        <kendo-textbox
+          [style.width.px]="250"
+          placeholder="Search in all columns..."
+          rounded="full"
+          (valueChange)="onFilter($event)"
+        >
+          <ng-template kendoTextBoxPrefixTemplate>
+            <kendo-svgicon [icon]="searchIcon"></kendo-svgicon>
+          </ng-template>
+        </kendo-textbox>
+        <kendo-grid-spacer></kendo-grid-spacer>
+        <button kendoGridExcelCommand type="button" [svgIcon]="excelSVG">
+          Export to Excel
+        </button>
+        <button kendoGridPDFCommand [svgIcon]="pdfSVG">Export to PDF</button>
+      </ng-template>
+      <kendo-grid-checkbox-column
+        [width]="45"
+        [headerClass]="{ 'text-center': true }"
+        [class]="{ 'text-center': true }"
+        [resizable]="false"
+        [columnMenu]="false"
+        [showSelectAll]="true"
+      ></kendo-grid-checkbox-column>
+      <kendo-grid-column-group title="Employee" [columnMenu]="false">
+        <kendo-grid-column field="full_name" title="Contact Name" [width]="220">
+          <ng-template kendoGridCellTemplate let-dataItem>
+            <span class="customer-photo">
+              <img
+                [src]="getPhotoUrl(dataItem.img_id)"
+                width="32"
+                height="32"
+                [alt]="dataItem.full_name"
+              />
+            </span>
+            <span class="customer-name">{{ dataItem.full_name }}</span>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="job_title" title="Job Title" [width]="280">
+        </kendo-grid-column>
+        <kendo-grid-column
+          field="country"
+          title="Country"
+          [width]="160"
+          [class]="{ 'text-center': true }"
+          [resizable]="false"
+        >
+          <ng-template kendoGridCellTemplate let-dataItem>
+            <img
+              class="flag"
+              [src]="getFlagUrl(dataItem.country)"
+              width="30"
+              height="20"
+              [alt]="dataItem.country + ' flag'"
+            />
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column
+          field="is_online"
+          title="Status"
+          [width]="100"
+          [class]="{ 'text-center': true }"
+          [resizable]="false"
+          filter="boolean"
+        >
+          <ng-template kendoGridCellTemplate let-dataItem>
+            @if (dataItem.is_online === true) {
+            <span class="badge badge-online">Online</span>
+            } @if (dataItem.is_online === false) {
+            <span class="badge badge-offline">Offline</span>
+            }
+          </ng-template>
+        </kendo-grid-column>
+      </kendo-grid-column-group>
+      <kendo-grid-column-group title="Performance" [columnMenu]="false">
+        <kendo-grid-column
+          field="rating"
+          title="Rating"
+          [width]="200"
+          [resizable]="false"
+          filter="numeric"
+        >
+          <ng-template kendoGridCellTemplate let-dataItem>
+            <kendo-rating
+              [value]="dataItem.rating"
+              [readonly]="true"
+              precision="half"
+              [ariaLabel]="'Rating: ' + dataItem.rating + ' out of 5'"
+            ></kendo-rating>
+          </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column
+          field="target"
+          title="Engagement"
+          [width]="230"
+          [resizable]="false"
+          filter="numeric"
+        >
+          <ng-template kendoGridCellTemplate let-dataItem>
+            <kendo-sparkline
+              type="bar"
+              [data]="[dataItem.target]"
+            ></kendo-sparkline>
+            <span>{{ dataItem.target }}%</span>
+          </ng-template>
+
+        </kendo-grid-column>
+        <kendo-grid-column
+          field="budget"
+          title="Budget"
+          [width]="180"
+          filter="numeric"
+        >
+          <ng-template kendoGridCellTemplate let-dataItem>
+            <span
+              [class.red]="dataItem.budget < 0"
+              [class.text-bold]="dataItem.budget < 0"
+              >{{ dataItem.budget | currency }}</span
+            >
+          </ng-template>
+        </kendo-grid-column>
+      </kendo-grid-column-group>
+      <kendo-grid-column-group title="Contacts" [columnMenu]="false">
+        <kendo-grid-column field="phone" title="Phone" [width]="200">
+        </kendo-grid-column>
+        <kendo-grid-column field="address" title="Address" [width]="260">
+        </kendo-grid-column>
+      </kendo-grid-column-group>
+
+      <kendo-grid-pdf
+        fileName="Employees.pdf"
+        [repeatHeaders]="true"
+      ></kendo-grid-pdf>
+      <kendo-grid-excel fileName="Employees.xlsx"></kendo-grid-excel>
+    </kendo-grid>
