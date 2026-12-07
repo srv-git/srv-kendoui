@@ -54,7 +54,9 @@ jobs:
         run: npm ci
 
       - name: Build Angular app
-        run: npx ng build --base-href /srv-kendoui/
+        run: |
+          npx ng build --base-href /srv-kendoui/
+          ls -la dist dist/*
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -62,8 +64,8 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Adjust <project-name> if your angular.json outputPath differs
-          path: dist/srv-kendoui/browser
+             # Adjust <project-name> if your angular.json outputPath differs
+             path: dist/srv-kendoui/browser
 
       - name: Deploy to GitHub Pages
         id: deployment
